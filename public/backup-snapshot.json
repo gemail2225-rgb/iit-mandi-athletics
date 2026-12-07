@@ -1,0 +1,818 @@
+{
+  "version": 1,
+  "hasBackup": true,
+  "exportedAt": "2026-12-07T09:16:18.678Z",
+  "data": {
+    "events": [
+      {
+        "medalsSilver": 3,
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633221,
+          "nanoseconds": 755000000
+        },
+        "photos": [],
+        "published": true,
+        "name": "CONVOQUER IIT JAMMU",
+        "year": 2026,
+        "medalsBronze": 5,
+        "medalsGold": 11,
+        "venue": "IIT Jammu Athletics Track",
+        "description": "OVERALL HIGHEST POINT IN MEN AND WOMEN",
+        "date": "1-4 OCTOBER 2026",
+        "type": "intra-college",
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796485016,
+          "nanoseconds": 990000000
+        },
+        "results": [
+          {
+            "athleteName": "GOURAV",
+            "eventName": "5000 m",
+            "rank": "1",
+            "mark": "",
+            "medal": "Gold"
+          },
+          {
+            "athleteName": "DEV",
+            "mark": "",
+            "rank": "3",
+            "medal": "Bronze",
+            "eventName": "5000 M"
+          },
+          {
+            "mark": "",
+            "rank": "1",
+            "athleteName": "GOURAV",
+            "medal": "Gold",
+            "eventName": "1500 m"
+          },
+          {
+            "mark": "",
+            "rank": "3",
+            "eventName": "1500 m",
+            "medal": "Bronze",
+            "athleteName": "DEV"
+          },
+          {
+            "eventName": "800 m",
+            "mark": "",
+            "rank": "1",
+            "athleteName": "GOURAV",
+            "medal": "Gold"
+          },
+          {
+            "eventName": "400 m",
+            "rank": "3",
+            "mark": "",
+            "medal": "Bronze",
+            "athleteName": "TRAYAMBKESH"
+          },
+          {
+            "medal": "Silver",
+            "athleteName": "HARSH",
+            "eventName": "200 M",
+            "rank": "2",
+            "mark": ""
+          },
+          {
+            "medal": "Gold",
+            "eventName": "800 M WOMEN",
+            "athleteName": "GAGANDEEP",
+            "mark": "",
+            "rank": "1"
+          },
+          {
+            "athleteName": "GAGANDEEP",
+            "medal": "Gold",
+            "mark": "",
+            "rank": "1",
+            "eventName": "400 M WOMEN"
+          },
+          {
+            "mark": "",
+            "rank": "1",
+            "medal": "Gold",
+            "athleteName": "DURGA",
+            "eventName": "100 M WOMEN"
+          },
+          {
+            "mark": "",
+            "rank": "3",
+            "eventName": "SHOUT PUT MEN",
+            "medal": "Bronze",
+            "athleteName": "TRAYAMBKESH"
+          },
+          {
+            "medal": "Gold",
+            "eventName": "LONG JUMP",
+            "athleteName": "HARSH",
+            "mark": "",
+            "rank": "1"
+          },
+          {
+            "mark": "",
+            "rank": "2",
+            "eventName": "JAVELIN THROW MEN",
+            "athleteName": "HARSH",
+            "medal": "Silver"
+          },
+          {
+            "medal": "Gold",
+            "eventName": "SHOUT PUT WOMEN",
+            "mark": "",
+            "rank": "1",
+            "athleteName": "DURGA"
+          },
+          {
+            "eventName": "LONG JUM P WOMEN",
+            "medal": "Gold",
+            "mark": "",
+            "athleteName": "DURGA",
+            "rank": "1"
+          },
+          {
+            "medal": "Gold",
+            "athleteName": "GAGANDEEP",
+            "rank": "1",
+            "mark": "",
+            "eventName": "DISCUS THROW WOMEN"
+          },
+          {
+            "mark": "",
+            "rank": "1",
+            "athleteName": "HARSH,TRAYAMBKESH,DURGA,GAGANDEEP",
+            "medal": "Gold",
+            "eventName": "MIXED RELAY"
+          },
+          {
+            "rank": "3",
+            "mark": "",
+            "eventName": "4*100M RELAY",
+            "medal": "Bronze",
+            "athleteName": "GOURAV,TRAYAMBKESH,HARSH,HIMANSHU"
+          },
+          {
+            "eventName": "4*400 ",
+            "medal": "Silver",
+            "rank": "2",
+            "mark": "",
+            "athleteName": "GOURAV,ROHIT,HARSH,TRAYAMBKESH"
+          }
+        ],
+        "coverImage": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1400/v1796633221/wepnahhpix1ds0jcrpuz.jpg",
+        "participants": [],
+        "isPlaceholder": false,
+        "id": "event-convoquer-iit-jammu-mxakslty"
+      },
+      {
+        "venue": "IIT Mandi",
+        "year": 2026,
+        "name": "Rann-neeti",
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633223,
+          "nanoseconds": 104000000
+        },
+        "coverImage": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1400/v1796633222/ostvhn6dn55t4ienprt9.jpg",
+        "medalsBronze": 4,
+        "published": true,
+        "type": "intra-college",
+        "date": "16-18 October 2026",
+        "medalsSilver": 8,
+        "results": [],
+        "isPlaceholder": false,
+        "participants": [],
+        "description": "Proud moment for IIT Mandi! We secured 1st Place Overall",
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "medalsGold": 12,
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796483209,
+          "nanoseconds": 501000000
+        },
+        "photos": [],
+        "id": "event-rann-neeti2026-mxajpuy9"
+      }
+    ],
+    "interIitEditions": [
+      {
+        "performances": [],
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796493947,
+          "nanoseconds": 491000000
+        },
+        "medalWinners": [],
+        "bronze": 1,
+        "silver": 4,
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796551027,
+          "nanoseconds": 89000000
+        },
+        "published": true,
+        "hostIit": "IIT Kanpur",
+        "photos": [],
+        "year": 2018,
+        "contingentPhoto": "",
+        "editionNumber": "51st Edition",
+        "isPlaceholder": false,
+        "memorableMoment": "",
+        "historicAchievement": "",
+        "summary": "1 GOLD  AND 4 SILVER",
+        "gold": 0,
+        "id": "inter-iit-2018-51st-edition-mxaq414q"
+      },
+      {
+        "summary": "1 SILVER MEDAL",
+        "gold": 0,
+        "photos": [
+          "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1400/v1796633223/n6tc5ne3wd0mlzwlas91.jpg"
+        ],
+        "contingentPhoto": "",
+        "performances": [
+          {
+            "eventName": "High Jump (Women)",
+            "mark": "—",
+            "position": "2nd",
+            "athleteName": "ALARI SWARGIARY"
+          }
+        ],
+        "memorableMoment": "",
+        "hostIit": "IIT Indore",
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633224,
+          "nanoseconds": 428000000
+        },
+        "year": 2024,
+        "published": true,
+        "medalWinners": [
+          {
+            "athleteName": "ALARI SWARGIARY",
+            "medal": "Silver",
+            "mark": "",
+            "eventName": "High Jump (Women)"
+          }
+        ],
+        "silver": 1,
+        "bronze": 0,
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796493793,
+          "nanoseconds": 406000000
+        },
+        "historicAchievement": "",
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "editionNumber": "57th Edition",
+        "isPlaceholder": false,
+        "id": "inter-iit-2024-57th-edition-mxaq0q9s"
+      },
+      {
+        "summary": "2 SILVER MEDAL AND  A 4TH POSITION",
+        "photos": [
+          "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1400/v1796633227/d2zrnqhjgiew3gskzctu.jpg",
+          "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1400/v1796633229/jkoahzvx8ps8cbnpdpgc.jpg",
+          "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1400/v1796633231/dg6rlk4okyu2upi4ah57.jpg"
+        ],
+        "historicAchievement": "",
+        "memorableMoment": "",
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633231,
+          "nanoseconds": 544000000
+        },
+        "hostIit": "IIT Hyderabad",
+        "published": true,
+        "contingentPhoto": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1600/v1796633225/tiebphvjdcosj0cuokvs.jpg",
+        "medalWinners": [
+          {
+            "athleteName": "GOURAV CHOUDHARY",
+            "eventName": "5000 M MEN",
+            "medal": "Silver",
+            "mark": ""
+          },
+          {
+            "mark": "",
+            "athleteName": "DEVARALA NAGA DURGA",
+            "medal": "Silver",
+            "eventName": "LONG JUMP WOMEN"
+          }
+        ],
+        "gold": 0,
+        "performances": [
+          {
+            "mark": "",
+            "position": "4",
+            "athleteName": "GOURAV CHOUDHARY",
+            "eventName": "1500 M MEN"
+          }
+        ],
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796491927,
+          "nanoseconds": 636000000
+        },
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "silver": 2,
+        "isPlaceholder": false,
+        "year": 2025,
+        "editionNumber": "58th Edition",
+        "bronze": 0,
+        "id": "inter-iit-2025-58th-edition-mxaowqq2"
+      }
+    ],
+    "records": [],
+    "teamMembers": [
+      {
+        "eventCategory": "Sprints",
+        "name": "DEV",
+        "sortOrder": 3,
+        "bio": "",
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633193,
+          "nanoseconds": 467000000
+        },
+        "published": true,
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633192/ln34i0ccb0xcbbt5xye6.jpg",
+        "featured": true,
+        "yearOrBatch": "B.Tech 2029",
+        "primaryEvents": "400m",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796495781,
+          "nanoseconds": 270000000
+        },
+        "role": "Athlete",
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "isPlaceholder": false,
+        "eventCategories": [
+          "Sprints"
+        ],
+        "id": "member-dev-mxar7by7"
+      },
+      {
+        "isPlaceholder": false,
+        "role": "Athlete",
+        "primaryEvents": "100m",
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "featured": false,
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796496202,
+          "nanoseconds": 827000000
+        },
+        "yearOrBatch": "B.Tech 2030",
+        "bio": "",
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633194/grblrfcgpngvytnrsr50.jpg",
+        "name": "DEVASYA",
+        "published": true,
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633194,
+          "nanoseconds": 573000000
+        },
+        "eventCategory": "Sprints",
+        "sortOrder": 8,
+        "eventCategories": [
+          "Sprints"
+        ],
+        "id": "member-devasya-mxargdl6"
+      },
+      {
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633195,
+          "nanoseconds": 723000000
+        },
+        "eventCategory": "Sprints",
+        "published": true,
+        "role": "Athlete",
+        "sortOrder": 13,
+        "featured": false,
+        "yearOrBatch": "IMBA-2030",
+        "name": "DURGA",
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633195/m7vz35fqhiegnl5rdw7p.jpg",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796497602,
+          "nanoseconds": 565000000
+        },
+        "primaryEvents": "High Jump, Long Jump, 100m",
+        "bio": "",
+        "eventCategories": [
+          "Sprints",
+          "Jumps"
+        ],
+        "isPlaceholder": false,
+        "id": "member-durga-mxasadtq"
+      },
+      {
+        "name": "GOURAV",
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "featured": true,
+        "eventCategory": "Middle & Long Distance",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796495820,
+          "nanoseconds": 491000000
+        },
+        "published": true,
+        "primaryEvents": "800m, 1500m, 5000m",
+        "role": "Athlete",
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633197,
+          "nanoseconds": 359000000
+        },
+        "yearOrBatch": "B.Tech 2027",
+        "sortOrder": 1,
+        "isPlaceholder": false,
+        "bio": "",
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633196/etvmjg8xx2cp4oyivfl3.jpg",
+        "eventCategories": [
+          "Middle & Long Distance"
+        ],
+        "id": "member-gourav-mxar86pg"
+      },
+      {
+        "sortOrder": 4,
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633198,
+          "nanoseconds": 799000000
+        },
+        "isPlaceholder": false,
+        "bio": "",
+        "published": true,
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633198/fyz8nkkzhocxyesprebb.jpg",
+        "primaryEvents": "Triple Jump, Long Jump",
+        "name": "HARSH",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796495924,
+          "nanoseconds": 659000000
+        },
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "featured": false,
+        "eventCategory": "Jumps",
+        "role": "Athlete",
+        "yearOrBatch": "B.Tech 2027",
+        "eventCategories": [
+          "Jumps"
+        ],
+        "id": "member-harsh-mxaraev6"
+      },
+      {
+        "primaryEvents": "100m",
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633199/jtrohjfxcavnfgmqnufl.jpg",
+        "role": "Athlete",
+        "isPlaceholder": false,
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796496255,
+          "nanoseconds": 407000000
+        },
+        "bio": "",
+        "name": "HIMANSHU",
+        "eventCategory": "Sprints",
+        "featured": false,
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633200,
+          "nanoseconds": 383000000
+        },
+        "published": true,
+        "sortOrder": 7,
+        "yearOrBatch": "B.Tech 2029",
+        "eventCategories": [
+          "Sprints"
+        ],
+        "id": "member-himanshu-mxarhick"
+      },
+      {
+        "name": "ISHA",
+        "published": true,
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633202,
+          "nanoseconds": 206000000
+        },
+        "featured": false,
+        "eventCategory": "Sprints",
+        "sortOrder": 14,
+        "bio": "",
+        "primaryEvents": "400m, 800m",
+        "role": "Athlete",
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796497691,
+          "nanoseconds": 120000000
+        },
+        "isPlaceholder": false,
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633201/pkh2i8mns9jom8gmzsse.jpg",
+        "yearOrBatch": "PhD 2030",
+        "eventCategories": [
+          "Sprints"
+        ],
+        "id": "member-isha-mxasca5h"
+      },
+      {
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633203/uh9j0swuank8t4uiquis.jpg",
+        "name": "MOHIT",
+        "published": true,
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633204,
+          "nanoseconds": 85000000
+        },
+        "eventCategory": "Sprints",
+        "bio": "",
+        "sortOrder": 10,
+        "yearOrBatch": "B.Tech 2030",
+        "role": "Athlete",
+        "isPlaceholder": false,
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "primaryEvents": "400m, 200m",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796496128,
+          "nanoseconds": 761000000
+        },
+        "featured": false,
+        "eventCategories": [
+          "Sprints"
+        ],
+        "id": "member-mohit-mxaresgz"
+      },
+      {
+        "role": "Athlete",
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633205/qbzlc0jwryqs6bz5skhl.jpg",
+        "bio": "",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796495969,
+          "nanoseconds": 315000000
+        },
+        "eventCategory": "Middle & Long Distance",
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "yearOrBatch": "PhD 2029",
+        "name": "NISHANT",
+        "isPlaceholder": false,
+        "featured": false,
+        "primaryEvents": "800m",
+        "sortOrder": 5,
+        "published": true,
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633205,
+          "nanoseconds": 736000000
+        },
+        "eventCategories": [
+          "Middle & Long Distance"
+        ],
+        "id": "member-nishant-mxarbddr"
+      },
+      {
+        "primaryEvents": "Discus, Shot Put",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796497559,
+          "nanoseconds": 218000000
+        },
+        "yearOrBatch": "B.Tech 2029",
+        "featured": false,
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "role": "Athlete",
+        "isPlaceholder": false,
+        "bio": "",
+        "sortOrder": 9,
+        "name": "ROHIT",
+        "published": true,
+        "eventCategory": "Throws",
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633208,
+          "nanoseconds": 538000000
+        },
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633207/iucsmmdu8hhnavrhg3af.jpg",
+        "eventCategories": [
+          "Throws"
+        ],
+        "id": "member-rohit-mxas9gbg"
+      },
+      {
+        "sortOrder": 11,
+        "primaryEvents": "200m",
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633211,
+          "nanoseconds": 309000000
+        },
+        "published": true,
+        "isPlaceholder": false,
+        "name": "SHAHID",
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633210/z9nvjhalhgy9pqpktkb7.jpg",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796497793,
+          "nanoseconds": 338000000
+        },
+        "featured": false,
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "yearOrBatch": "M.Tech 2028",
+        "eventCategory": "Sprints",
+        "role": "Athlete",
+        "bio": "",
+        "eventCategories": [
+          "Sprints"
+        ],
+        "id": "member-shahid-mxasegq4"
+      },
+      {
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633213/pru2avscxe5hkb6h4nie.jpg",
+        "bio": "",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796496013,
+          "nanoseconds": 373000000
+        },
+        "eventCategory": "Sprints",
+        "name": "TRAYAMBKESH",
+        "published": true,
+        "eventCategories": [
+          "Sprints",
+          "Jumps"
+        ],
+        "isPlaceholder": false,
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633214,
+          "nanoseconds": 335000000
+        },
+        "sortOrder": 2,
+        "featured": false,
+        "yearOrBatch": "M.Tech 2027",
+        "primaryEvents": "Hurdles, High Jump",
+        "role": "Athlete",
+        "id": "member-trayambkesh-mxarcblx"
+      },
+      {
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633216,
+          "nanoseconds": 934000000
+        },
+        "name": "TRUPTI",
+        "featured": false,
+        "eventCategory": "Sprints",
+        "published": true,
+        "sortOrder": 15,
+        "yearOrBatch": "B.Tech 2030",
+        "eventCategories": [
+          "Sprints",
+          "Jumps"
+        ],
+        "bio": "",
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "role": "Athlete",
+        "primaryEvents": "200m, 100m, Long Jump",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796497660,
+          "nanoseconds": 363000000
+        },
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633216/t9a8jmxlvwirstuisij0.jpg",
+        "isPlaceholder": false,
+        "id": "member-trupti-mxasbmen"
+      },
+      {
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633218/h7nvptevstw52fmfnmca.jpg",
+        "name": "YATIN",
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796496046,
+          "nanoseconds": 813000000
+        },
+        "eventCategory": "Middle & Long Distance",
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "yearOrBatch": "B.Tech 2030",
+        "isPlaceholder": false,
+        "sortOrder": 6,
+        "primaryEvents": "1500m, 5000m",
+        "featured": false,
+        "role": "Athlete",
+        "bio": "",
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633218,
+          "nanoseconds": 744000000
+        },
+        "published": true,
+        "eventCategories": [
+          "Middle & Long Distance"
+        ],
+        "id": "member-yatin-mxard1er"
+      },
+      {
+        "photoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1200/v1796633219/c2rd1frk7erbddib64uq.jpg",
+        "eventCategory": "Sprints",
+        "published": true,
+        "updatedAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796633220,
+          "nanoseconds": 289000000
+        },
+        "sortOrder": 12,
+        "name": "YOGHA",
+        "yearOrBatch": "IMBA-2031",
+        "primaryEvents": "200m, 400m",
+        "bio": "",
+        "isPlaceholder": false,
+        "updatedBy": "CpRUJaPGO0UHiqRZyEiIHLYU0Gr2",
+        "role": "Athlete",
+        "featured": false,
+        "createdAt": {
+          "type": "firestore/timestamp/1.0",
+          "seconds": 1796497636,
+          "nanoseconds": 796000000
+        },
+        "eventCategories": [
+          "Sprints"
+        ],
+        "id": "member-yogha-mxasb48r"
+      }
+    ],
+    "galleryPhotos": [],
+    "branding": {
+      "logoUrl": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_512/v1796633188/bjdy8suuw3verpkxitqt.png",
+      "brandTitle": "IIT Mandi Athletics"
+    },
+    "landingConfig": {
+      "heroImage": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1800/v1796633190/zi2mejs5qbqqlxnn4yyl.jpg",
+      "heroEyebrow": "Indian Institute of Technology Mandi",
+      "heroHeadingLine1": "One Team. One Spirit. No Limits.",
+      "heroHeadingLine2": "",
+      "heroSubtitle": "The home of track and field at IIT Mandi.",
+      "interIitImage": "https://res.cloudinary.com/de5patwdt/image/upload/f_auto,q_auto,c_limit,w_1600/v1796633191/i1qqf6oxnpjjqhwhlpty.jpg",
+      "teamBannerImage": "",
+      "showHero": true,
+      "showInterIit": true,
+      "showAchievements": true,
+      "showGallery": false,
+      "useCustomGalleryOnly": true,
+      "sectionOrder": [
+        "hero",
+        "inter-iit",
+        "achievements",
+        "gallery"
+      ],
+      "interIitSectionOrder": [
+        "medalWinners",
+        "performances",
+        "photos",
+        "highlights"
+      ]
+    },
+    "siteContent": {
+      "footerDescription": "Representing Indian Institute of Technology Mandi across inter-college meets, intra-college championships, and the Inter IIT Sports Meet.",
+      "campusLocation": "Mandi, Himachal Pradesh",
+      "trainingGround": "IIT Mandi Athletics Track",
+      "trainingHours": "",
+      "contactEmail": "",
+      "contactBlurb": "",
+      "copyrightText": "© 2026 IIT Mandi Athletics Team.",
+      "socialLinks": [
+        {
+          "label": "Instagram",
+          "handle": "@ATHLETICSIITMANDI",
+          "url": "https://www.instagram.com/athleticsiitmandi?dmpr=cmIyeGUwZHp4bTZv"
+        }
+      ],
+      "heroPrimaryCta": "Inter IIT Legacy",
+      "heroSecondaryCta": "Meet Our Team",
+      "homeInterIitHeading": "Inter IIT Sports Meet",
+      "homeAchievementsHeading": "Achievements & Meets",
+      "homeGalleryHeading": "In Motion",
+      "interIitEyebrow": "Flagship Legacy Archive · Since 2009",
+      "interIitTitle": "Inter IIT Sports Meet",
+      "interIitSubtitle": "The pinnacle of collegiate track and field across the Indian Institutes of Technology. Preserving IIT Mandi Athletics’ year-by-year history, contingent records, and defining performances.",
+      "achievementsEyebrow": "Sports Fests & Championships",
+      "achievementsTitle": "Achievements",
+      "achievementsSubtitle": "Every inter-college sports fest and intra-college athletics meet where IIT Mandi Athletics competed — complete with medals won, event-wise results, and competition photographs.",
+      "teamEyebrow": "Contingent & Identity",
+      "teamTitle": "Our Team",
+      "teamIntro": "IIT Mandi Athletics brings together sprinters, middle and long-distance runners, jumpers, throwers, and relay squads  Built on consistency, discipline, and shared standards, the team represents the institute across intra-college meets, inter-college championships, and the Inter IIT Sports Meet."
+    },
+    "customSections": []
+  }
+}

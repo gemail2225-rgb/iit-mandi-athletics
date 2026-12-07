@@ -1,0 +1,770 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'gemail2225@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(uid) {
+      return isVerified() && request.auth.uid == uid;
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidIntRange(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    // Entity validation blueprints
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'addedBy', 'createdAt'])
+        && isValidId(data.uid)
+        && isBoundedString(data.email, 5, 200)
+        && isBoundedString(data.displayName, 2, 120)
+        && data.role in ['coordinator', 'head-coordinator']
+        && isBoundedString(data.addedBy, 1, 128)
+        && data.addedBy == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidNewsArticle(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'date', 'summary', 'content', 'coverImage',
+          'authorLabel', 'featured', 'published', 'isPlaceholder',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'category', 'date', 'summary', 'content', 'coverImage',
+          'authorLabel', 'featured', 'published', 'isPlaceholder',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && isBoundedString(data.title, 3, 160)
+        && data.category in [
+          'Team Announcements',
+          'Upcoming Events',
+          'Selection Trials',
+          'Competition Updates',
+          'Recent Achievements'
+        ]
+        && isBoundedString(data.date, 10, 10)
+        && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && isBoundedString(data.summary, 10, 400)
+        && isBoundedString(data.content, 10, 8000)
+        && isBoundedString(data.coverImage, 0, 500)
+        && isBoundedString(data.authorLabel, 2, 100)
+        && data.featured is bool
+        && data.published is bool
+        && data.isPlaceholder is bool
+        && isBoundedString(data.updatedBy, 1, 128)
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAthleticsEvent(data) {
+      return data.keys().hasAll([
+          'name', 'type', 'year', 'date', 'venue', 'description', 'coverImage',
+          'medalsGold', 'medalsSilver', 'medalsBronze', 'participants', 'results',
+          'photos', 'published', 'isPlaceholder', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'type', 'year', 'date', 'venue', 'description', 'coverImage',
+          'medalsGold', 'medalsSilver', 'medalsBronze', 'participants', 'results',
+          'photos', 'published', 'isPlaceholder', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && isBoundedString(data.name, 3, 160)
+        && data.type in ['intra-college', 'inter-college', 'upcoming']
+        && isValidIntRange(data.year, 2009, 2100)
+        && isBoundedString(data.date, 4, 40)
+        && isBoundedString(data.venue, 2, 160)
+        && isBoundedString(data.description, 10, 3000)
+        && isBoundedString(data.coverImage, 0, 220000)
+        && isValidIntRange(data.medalsGold, 0, 200)
+        && isValidIntRange(data.medalsSilver, 0, 200)
+        && isValidIntRange(data.medalsBronze, 0, 200)
+        && data.participants is list
+        && data.participants.size() <= 60
+        && (data.participants.size() == 0 || data.participants[0] is string)
+        && data.results is list
+        && data.results.size() <= 60
+        && (data.results.size() == 0 || data.results[0] is map)
+        && data.photos is list
+        && data.photos.size() <= 15
+        && (data.photos.size() == 0 || data.photos[0] is string)
+        && data.published is bool
+        && data.isPlaceholder is bool
+        && isBoundedString(data.updatedBy, 1, 128)
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInterIitEdition(data) {
+      return data.keys().hasAll([
+          'editionNumber', 'year', 'hostIit', 'gold', 'silver', 'bronze',
+          'summary', 'memorableMoment', 'historicAchievement', 'contingentPhoto',
+          'medalWinners', 'performances', 'published', 'isPlaceholder',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'editionNumber', 'year', 'hostIit', 'gold', 'silver', 'bronze',
+          'summary', 'memorableMoment', 'historicAchievement', 'contingentPhoto',
+          'photos', 'medalWinners', 'performances', 'published', 'isPlaceholder',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && isBoundedString(data.editionNumber, 1, 40)
+        && isValidIntRange(data.year, 2009, 2100)
+        && isBoundedString(data.hostIit, 2, 120)
+        && isValidIntRange(data.gold, 0, 100)
+        && isValidIntRange(data.silver, 0, 100)
+        && isValidIntRange(data.bronze, 0, 100)
+        && isBoundedString(data.summary, 10, 2000)
+        && isBoundedString(data.memorableMoment, 0, 1000)
+        && isBoundedString(data.historicAchievement, 0, 1000)
+        && isBoundedString(data.contingentPhoto, 0, 220000)
+        && (!('photos' in data) || (
+          data.photos is list
+          && data.photos.size() <= 15
+          && (data.photos.size() == 0 || data.photos[0] is string)
+        ))
+        && data.medalWinners is list
+        && data.medalWinners.size() <= 40
+        && (data.medalWinners.size() == 0 || data.medalWinners[0] is map)
+        && data.performances is list
+        && data.performances.size() <= 50
+        && (data.performances.size() == 0 || data.performances[0] is map)
+        && data.published is bool
+        && data.isPlaceholder is bool
+        && isBoundedString(data.updatedBy, 1, 128)
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAthleticsRecord(data) {
+      return data.keys().hasAll([
+          'recordType', 'eventName', 'category', 'gender', 'athleteName',
+          'mark', 'competition', 'year', 'notes', 'published', 'isPlaceholder',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'recordType', 'eventName', 'category', 'gender', 'athleteName',
+          'mark', 'competition', 'year', 'notes', 'published', 'isPlaceholder',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.recordType in [
+          'institute-record',
+          'individual-performance',
+          'inter-college',
+          'milestone',
+          'team-achievement'
+        ]
+        && isBoundedString(data.eventName, 2, 100)
+        && data.category in ['Track', 'Field', 'Relay', 'Combined', 'Team']
+        && data.gender in ['Men', 'Women', 'Mixed', 'Open']
+        && isBoundedString(data.athleteName, 2, 120)
+        && isBoundedString(data.mark, 1, 60)
+        && isBoundedString(data.competition, 2, 160)
+        && isValidIntRange(data.year, 2009, 2100)
+        && isBoundedString(data.notes, 0, 500)
+        && data.published is bool
+        && data.isPlaceholder is bool
+        && isBoundedString(data.updatedBy, 1, 128)
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTeamMember(data) {
+      return data.keys().hasAll([
+          'name', 'role', 'eventCategory', 'primaryEvents', 'yearOrBatch',
+          'bio', 'photoUrl', 'featured', 'sortOrder', 'published', 'isPlaceholder',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'role', 'eventCategory', 'eventCategories', 'primaryEvents', 'yearOrBatch',
+          'bio', 'photoUrl', 'featured', 'sortOrder', 'published', 'isPlaceholder',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && isBoundedString(data.name, 2, 120)
+        && data.role in ['Captain', 'Vice-Captain', 'Coach', 'Athlete']
+        && data.eventCategory in [
+          'Sprints',
+          'Middle & Long Distance',
+          'Jumps',
+          'Throws',
+          'Relays & Combined',
+          'Coaching Staff'
+        ]
+        && (!('eventCategories' in data) || (
+          data.eventCategories is list
+          && data.eventCategories.size() >= 1
+          && data.eventCategories.size() <= 6
+          && data.eventCategories[0] is string
+          && data.eventCategories.hasOnly([
+            'Sprints',
+            'Middle & Long Distance',
+            'Jumps',
+            'Throws',
+            'Relays & Combined',
+            'Coaching Staff'
+          ])
+        ))
+        && isBoundedString(data.primaryEvents, 2, 140)
+        && isBoundedString(data.yearOrBatch, 2, 60)
+        && isBoundedString(data.bio, 0, 600)
+        && isBoundedString(data.photoUrl, 0, 220000)
+        && data.featured is bool
+        && isValidIntRange(data.sortOrder, 0, 1000)
+        && data.published is bool
+        && data.isPlaceholder is bool
+        && isBoundedString(data.updatedBy, 1, 128)
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryPhoto(data) {
+      return data.keys().hasAll([
+          'title', 'caption', 'category', 'imageUrl', 'date', 'photographer',
+          'featuredOnHome', 'published', 'isPlaceholder', 'updatedBy',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'caption', 'category', 'imageUrl', 'date', 'photographer',
+          'featuredOnHome', 'published', 'isPlaceholder', 'updatedBy',
+          'createdAt', 'updatedAt'
+        ])
+        && isBoundedString(data.title, 2, 140)
+        && isBoundedString(data.caption, 0, 400)
+        && data.category in [
+          'Training Sessions',
+          'Competitions',
+          'Medal Ceremonies',
+          'Team Moments'
+        ]
+        && isBoundedString(data.imageUrl, 1, 220000)
+        && isBoundedString(data.date, 4, 40)
+        && isBoundedString(data.photographer, 0, 100)
+        && data.featuredOnHome is bool
+        && data.published is bool
+        && data.isPlaceholder is bool
+        && isBoundedString(data.updatedBy, 1, 128)
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteBranding(data) {
+      return data.keys().hasAll(['logoUrl', 'brandTitle', 'updatedBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['logoUrl', 'brandTitle', 'updatedBy', 'createdAt', 'updatedAt'])
+        && isBoundedString(data.logoUrl, 0, 220000)
+        && isBoundedString(data.brandTitle, 2, 80)
+        && isBoundedString(data.updatedBy, 1, 128)
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteLanding(data) {
+      return data.keys().hasAll([
+          'heroImage', 'heroEyebrow', 'heroHeadingLine1', 'heroHeadingLine2',
+          'heroSubtitle', 'interIitImage', 'teamBannerImage', 'showHero',
+          'showInterIit', 'showAchievements', 'showGallery', 'useCustomGalleryOnly',
+          'sectionOrder', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'heroImage', 'heroEyebrow', 'heroHeadingLine1', 'heroHeadingLine2',
+          'heroSubtitle', 'interIitImage', 'teamBannerImage', 'showHero',
+          'showInterIit', 'showAchievements', 'showGallery', 'useCustomGalleryOnly',
+          'sectionOrder', 'interIitSectionOrder', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && isBoundedString(data.heroImage, 0, 220000)
+        && isBoundedString(data.heroEyebrow, 0, 120)
+        && isBoundedString(data.heroHeadingLine1, 0, 80)
+        && isBoundedString(data.heroHeadingLine2, 0, 80)
+        && isBoundedString(data.heroSubtitle, 0, 240)
+        && isBoundedString(data.interIitImage, 0, 220000)
+        && isBoundedString(data.teamBannerImage, 0, 220000)
+        && data.showHero is bool
+        && data.showInterIit is bool
+        && data.showAchievements is bool
+        && data.showGallery is bool
+        && data.useCustomGalleryOnly is bool
+        && data.sectionOrder is list
+        && data.sectionOrder.size() <= 40
+        && (data.sectionOrder.size() == 0 || data.sectionOrder[0] is string)
+        && (!('interIitSectionOrder' in data) || (
+          data.interIitSectionOrder is list
+          && data.interIitSectionOrder.size() <= 10
+          && (data.interIitSectionOrder.size() == 0 || data.interIitSectionOrder[0] is string)
+        ))
+        && isBoundedString(data.updatedBy, 1, 128)
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteContent(data) {
+      return data.keys().hasAll([
+          'footerDescription', 'campusLocation', 'trainingGround', 'trainingHours',
+          'contactEmail', 'contactBlurb', 'copyrightText', 'socialLinks',
+          'heroPrimaryCta', 'heroSecondaryCta', 'homeInterIitHeading',
+          'homeAchievementsHeading', 'homeGalleryHeading', 'interIitEyebrow',
+          'interIitTitle', 'interIitSubtitle', 'achievementsEyebrow',
+          'achievementsTitle', 'achievementsSubtitle', 'teamEyebrow',
+          'teamTitle', 'teamIntro', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'footerDescription', 'campusLocation', 'trainingGround', 'trainingHours',
+          'contactEmail', 'contactBlurb', 'copyrightText', 'socialLinks',
+          'heroPrimaryCta', 'heroSecondaryCta', 'homeInterIitHeading',
+          'homeAchievementsHeading', 'homeGalleryHeading', 'interIitEyebrow',
+          'interIitTitle', 'interIitSubtitle', 'achievementsEyebrow',
+          'achievementsTitle', 'achievementsSubtitle', 'teamEyebrow',
+          'teamTitle', 'teamIntro', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && isBoundedString(data.footerDescription, 0, 600)
+        && isBoundedString(data.campusLocation, 0, 200)
+        && isBoundedString(data.trainingGround, 0, 200)
+        && isBoundedString(data.trainingHours, 0, 160)
+        && isBoundedString(data.contactEmail, 0, 160)
+        && isBoundedString(data.contactBlurb, 0, 400)
+        && isBoundedString(data.copyrightText, 0, 160)
+        && data.socialLinks is list
+        && data.socialLinks.size() <= 12
+        && (data.socialLinks.size() == 0 || data.socialLinks[0] is map)
+        && isBoundedString(data.heroPrimaryCta, 0, 60)
+        && isBoundedString(data.heroSecondaryCta, 0, 60)
+        && isBoundedString(data.homeInterIitHeading, 0, 100)
+        && isBoundedString(data.homeAchievementsHeading, 0, 100)
+        && isBoundedString(data.homeGalleryHeading, 0, 100)
+        && isBoundedString(data.interIitEyebrow, 0, 100)
+        && isBoundedString(data.interIitTitle, 0, 100)
+        && isBoundedString(data.interIitSubtitle, 0, 500)
+        && isBoundedString(data.achievementsEyebrow, 0, 100)
+        && isBoundedString(data.achievementsTitle, 0, 100)
+        && isBoundedString(data.achievementsSubtitle, 0, 500)
+        && isBoundedString(data.teamEyebrow, 0, 100)
+        && isBoundedString(data.teamTitle, 0, 100)
+        && isBoundedString(data.teamIntro, 0, 800)
+        && isBoundedString(data.updatedBy, 1, 128)
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettingDoc(settingId, data) {
+      return (settingId == 'branding' && isValidSiteBranding(data))
+        || (settingId == 'landing' && isValidSiteLanding(data))
+        || (settingId == 'content' && isValidSiteContent(data));
+    }
+
+    function isValidLandingSection(data) {
+      return data.keys().hasAll([
+          'eyebrow', 'title', 'body', 'layout', 'theme', 'images',
+          'ctaLabel', 'ctaTarget', 'sortOrder', 'published',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'eyebrow', 'title', 'body', 'layout', 'theme', 'images',
+          'ctaLabel', 'ctaTarget', 'sortOrder', 'published',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && isBoundedString(data.eyebrow, 0, 100)
+        && isBoundedString(data.title, 2, 140)
+        && isBoundedString(data.body, 0, 3000)
+        && data.layout in ['split-image', 'full-banner', 'photo-strip', 'text-only']
+        && data.theme in ['light', 'dark']
+        && data.images is list
+        && data.images.size() <= 6
+        && (data.images.size() == 0 || data.images[0] is string)
+        && isBoundedString(data.ctaLabel, 0, 60)
+        && isBoundedString(data.ctaTarget, 0, 300)
+        && isValidIntRange(data.sortOrder, 0, 1000)
+        && data.published is bool
+        && isBoundedString(data.updatedBy, 1, 128)
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDateKey(val) {
+      return val is string
+        && val.size() == 10
+        && val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isValidAnalyticsDaily(data) {
+      return data.keys().hasAll([
+          'date', 'totalVisits', 'uniqueVisitors', 'totalClicks',
+          'pageHome', 'pageInterIit', 'pageAchievements', 'pageTeam', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'date', 'totalVisits', 'uniqueVisitors', 'totalClicks',
+          'pageHome', 'pageInterIit', 'pageAchievements', 'pageTeam', 'updatedAt'
+        ])
+        && isValidDateKey(data.date)
+        && isValidIntRange(data.totalVisits, 0, 10000000)
+        && isValidIntRange(data.uniqueVisitors, 0, 10000000)
+        && data.uniqueVisitors <= data.totalVisits
+        && isValidIntRange(data.totalClicks, 0, 50000000)
+        && isValidIntRange(data.pageHome, 0, 10000000)
+        && isValidIntRange(data.pageInterIit, 0, 10000000)
+        && isValidIntRange(data.pageAchievements, 0, 10000000)
+        && isValidIntRange(data.pageTeam, 0, 10000000)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAnalyticsClick(data) {
+      return data.keys().hasAll([
+          'targetId', 'label', 'category', 'destination',
+          'clicks', 'lastClickedDate', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'targetId', 'label', 'category', 'destination',
+          'clicks', 'lastClickedDate', 'updatedAt'
+        ])
+        && isBoundedString(data.targetId, 2, 80)
+        && data.targetId.matches('^[a-zA-Z0-9_\\-]+$')
+        && isBoundedString(data.label, 2, 120)
+        && data.category in [
+          'Hero CTA',
+          'Navigation',
+          'Homepage Section',
+          'Social & Contact',
+          'Content & Filters'
+        ]
+        && isBoundedString(data.destination, 1, 120)
+        && isValidIntRange(data.clicks, 1, 50000000)
+        && isValidDateKey(data.lastClickedDate)
+        && data.updatedAt is timestamp;
+    }
+
+    // Collection 1: Authorized Athletics Coordinators (PII isolated)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(adminUid)
+        && isValidAdminUser(incoming())
+        && incoming().uid == adminUid
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if isVerified()
+        && isValidId(adminUid)
+        && isValidAdminUser(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'role', 'addedBy'])
+        && isAdmin();
+      allow delete: if isVerified() && isValidId(adminUid) && isAdmin();
+    }
+
+    // Collection 2: News & Editorial Updates
+    match /news/{articleId} {
+      allow get: if isValidId(articleId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isVerified()
+        && isValidId(articleId)
+        && isValidNewsArticle(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerified()
+        && isValidId(articleId)
+        && isValidNewsArticle(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'date', 'summary', 'content', 'coverImage',
+          'authorLabel', 'featured', 'published', 'isPlaceholder',
+          'updatedBy', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerified() && isValidId(articleId) && isAdmin();
+    }
+
+    // Collection 3: Events & Competition Results
+    match /events/{eventId} {
+      allow get: if isValidId(eventId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isVerified()
+        && isValidId(eventId)
+        && isValidAthleticsEvent(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerified()
+        && isValidId(eventId)
+        && isValidAthleticsEvent(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'type', 'year', 'date', 'venue', 'description', 'coverImage',
+          'medalsGold', 'medalsSilver', 'medalsBronze', 'participants', 'results',
+          'photos', 'published', 'isPlaceholder', 'updatedBy', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerified() && isValidId(eventId) && isAdmin();
+    }
+
+    // Collection 4: Inter IIT Sports Meet History
+    match /interIitEditions/{editionId} {
+      allow get: if isValidId(editionId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isVerified()
+        && isValidId(editionId)
+        && isValidInterIitEdition(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerified()
+        && isValidId(editionId)
+        && isValidInterIitEdition(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'editionNumber', 'year', 'hostIit', 'gold', 'silver', 'bronze',
+          'summary', 'memorableMoment', 'historicAchievement', 'contingentPhoto',
+          'photos', 'medalWinners', 'performances', 'published', 'isPlaceholder',
+          'updatedBy', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerified() && isValidId(editionId) && isAdmin();
+    }
+
+    // Collection 5: Institute Records & Hall of Fame
+    match /records/{recordId} {
+      allow get: if isValidId(recordId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isVerified()
+        && isValidId(recordId)
+        && isValidAthleticsRecord(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerified()
+        && isValidId(recordId)
+        && isValidAthleticsRecord(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'recordType', 'eventName', 'category', 'gender', 'athleteName',
+          'mark', 'competition', 'year', 'notes', 'published', 'isPlaceholder',
+          'updatedBy', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerified() && isValidId(recordId) && isAdmin();
+    }
+
+    // Collection 6: Team Contingent & Coaches
+    match /teamMembers/{memberId} {
+      allow get: if isValidId(memberId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isVerified()
+        && isValidId(memberId)
+        && isValidTeamMember(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerified()
+        && isValidId(memberId)
+        && isValidTeamMember(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'role', 'eventCategory', 'eventCategories', 'primaryEvents', 'yearOrBatch',
+          'bio', 'photoUrl', 'featured', 'sortOrder', 'published', 'isPlaceholder',
+          'updatedBy', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerified() && isValidId(memberId) && isAdmin();
+    }
+
+    // Collection 7: Photo Gallery References
+    match /galleryPhotos/{photoId} {
+      allow get: if isValidId(photoId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isVerified()
+        && isValidId(photoId)
+        && isValidGalleryPhoto(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerified()
+        && isValidId(photoId)
+        && isValidGalleryPhoto(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'caption', 'category', 'imageUrl', 'date', 'photographer',
+          'featuredOnHome', 'published', 'isPlaceholder', 'updatedBy', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerified() && isValidId(photoId) && isAdmin();
+    }
+
+    // Collection 8: Global Site Branding, Landing, and Content Settings
+    match /siteSettings/{settingId} {
+      allow get: if isValidId(settingId) && (settingId in ['branding', 'landing', 'content'] || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified()
+        && isValidId(settingId)
+        && isValidSiteSettingDoc(settingId, incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerified()
+        && isValidId(settingId)
+        && isValidSiteSettingDoc(settingId, incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (settingId == 'branding'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'logoUrl', 'brandTitle', 'updatedBy', 'updatedAt'
+            ]))
+          || (settingId == 'landing'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'heroImage', 'heroEyebrow', 'heroHeadingLine1', 'heroHeadingLine2',
+              'heroSubtitle', 'interIitImage', 'teamBannerImage', 'showHero',
+              'showInterIit', 'showAchievements', 'showGallery', 'useCustomGalleryOnly',
+              'sectionOrder', 'interIitSectionOrder', 'updatedBy', 'updatedAt'
+            ]))
+          || (settingId == 'content'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'footerDescription', 'campusLocation', 'trainingGround', 'trainingHours',
+              'contactEmail', 'contactBlurb', 'copyrightText', 'socialLinks',
+              'heroPrimaryCta', 'heroSecondaryCta', 'homeInterIitHeading',
+              'homeAchievementsHeading', 'homeGalleryHeading', 'interIitEyebrow',
+              'interIitTitle', 'interIitSubtitle', 'achievementsEyebrow',
+              'achievementsTitle', 'achievementsSubtitle', 'teamEyebrow',
+              'teamTitle', 'teamIntro', 'updatedBy', 'updatedAt'
+            ]))
+        )
+        && isAdmin();
+      allow delete: if isVerified() && isValidId(settingId) && isAdmin();
+    }
+
+    // Collection 9: Coordinator-Added Custom Landing Sections
+    match /landingSections/{sectionId} {
+      allow get: if isValidId(sectionId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isVerified()
+        && isValidId(sectionId)
+        && isValidLandingSection(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerified()
+        && isValidId(sectionId)
+        && isValidLandingSection(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'eyebrow', 'title', 'body', 'layout', 'theme', 'images',
+          'ctaLabel', 'ctaTarget', 'sortOrder', 'published', 'updatedBy', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerified() && isValidId(sectionId) && isAdmin();
+    }
+
+    // Collection 10: Privacy-Friendly Daily Traffic Analytics (public +1 increment only, admin-only reads)
+    match /analyticsDaily/{dateKey} {
+      allow get: if isValidDateKey(dateKey) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidDateKey(dateKey)
+        && isValidAnalyticsDaily(incoming())
+        && incoming().date == dateKey
+        && incoming().totalVisits <= 1
+        && incoming().uniqueVisitors <= 1
+        && incoming().totalClicks <= 1
+        && incoming().pageHome <= 1
+        && incoming().pageInterIit <= 1
+        && incoming().pageAchievements <= 1
+        && incoming().pageTeam <= 1
+        && incoming().updatedAt == request.time;
+      allow update: if isValidDateKey(dateKey)
+        && isValidAnalyticsDaily(incoming())
+        && incoming().date == existing().date
+        && incoming().totalVisits >= existing().totalVisits
+        && incoming().totalVisits <= existing().totalVisits + 1
+        && incoming().uniqueVisitors >= existing().uniqueVisitors
+        && incoming().uniqueVisitors <= existing().uniqueVisitors + 1
+        && incoming().totalClicks >= existing().totalClicks
+        && incoming().totalClicks <= existing().totalClicks + 1
+        && incoming().pageHome >= existing().pageHome
+        && incoming().pageHome <= existing().pageHome + 1
+        && incoming().pageInterIit >= existing().pageInterIit
+        && incoming().pageInterIit <= existing().pageInterIit + 1
+        && incoming().pageAchievements >= existing().pageAchievements
+        && incoming().pageAchievements <= existing().pageAchievements + 1
+        && incoming().pageTeam >= existing().pageTeam
+        && incoming().pageTeam <= existing().pageTeam + 1
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'totalVisits', 'uniqueVisitors', 'totalClicks',
+          'pageHome', 'pageInterIit', 'pageAchievements', 'pageTeam', 'updatedAt'
+        ]);
+      allow delete: if isVerified() && isValidDateKey(dateKey) && isAdmin();
+    }
+
+    // Collection 11: Button & Link Click Analytics (public +1 increment only, admin-only reads)
+    match /analyticsClicks/{targetId} {
+      allow get: if isValidId(targetId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(targetId)
+        && isValidAnalyticsClick(incoming())
+        && incoming().targetId == targetId
+        && incoming().clicks == 1
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(targetId)
+        && isValidAnalyticsClick(incoming())
+        && incoming().targetId == existing().targetId
+        && incoming().category == existing().category
+        && incoming().clicks == existing().clicks + 1
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'label', 'destination', 'clicks', 'lastClickedDate', 'updatedAt'
+        ]);
+      allow delete: if isVerified() && isValidId(targetId) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,947 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized athletics coordinator record granting write access to public athletics content.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["coordinator", "head-coordinator"]
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "addedBy", "createdAt"]
+    },
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "Editorial update, team announcement, trial notice, or competition recap.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Team Announcements",
+            "Upcoming Events",
+            "Selection Trials",
+            "Competition Updates",
+            "Recent Achievements"
+          ]
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "content": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 8000
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "authorLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "isPlaceholder": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "date",
+        "summary",
+        "content",
+        "coverImage",
+        "authorLabel",
+        "featured",
+        "published",
+        "isPlaceholder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AthleticsEvent": {
+      "title": "AthleticsEvent",
+      "description": "Intra-college, inter-college, or upcoming athletics competition with results and photographs.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "type": {
+          "type": "string",
+          "enum": ["intra-college", "inter-college", "upcoming"]
+        },
+        "year": {
+          "type": "integer"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 3000
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "medalsGold": {
+          "type": "integer"
+        },
+        "medalsSilver": {
+          "type": "integer"
+        },
+        "medalsBronze": {
+          "type": "integer"
+        },
+        "participants": {
+          "type": "array",
+          "description": "Participating athlete names or labels (max 60)."
+        },
+        "results": {
+          "type": "array",
+          "description": "Event-wise results rows (max 60)."
+        },
+        "photos": {
+          "type": "array",
+          "description": "Competition photo reference URLs (max 15)."
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "isPlaceholder": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "year",
+        "date",
+        "venue",
+        "description",
+        "coverImage",
+        "medalsGold",
+        "medalsSilver",
+        "medalsBronze",
+        "participants",
+        "results",
+        "photos",
+        "published",
+        "isPlaceholder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InterIitEdition": {
+      "title": "InterIitEdition",
+      "description": "Year-wise Inter IIT Sports Meet edition record, medal tally, winners, and memorable moments.",
+      "type": "object",
+      "properties": {
+        "editionNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "year": {
+          "type": "integer"
+        },
+        "hostIit": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "gold": {
+          "type": "integer"
+        },
+        "silver": {
+          "type": "integer"
+        },
+        "bronze": {
+          "type": "integer"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "memorableMoment": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "historicAchievement": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "contingentPhoto": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "photos": {
+          "type": "array",
+          "description": "Additional Inter IIT edition photo URLs or compressed uploads (max 15)."
+        },
+        "medalWinners": {
+          "type": "array",
+          "description": "Individual medal winner entries (max 40)."
+        },
+        "performances": {
+          "type": "array",
+          "description": "Event-wise performance entries (max 50)."
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "isPlaceholder": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "editionNumber",
+        "year",
+        "hostIit",
+        "gold",
+        "silver",
+        "bronze",
+        "summary",
+        "memorableMoment",
+        "historicAchievement",
+        "contingentPhoto",
+        "medalWinners",
+        "performances",
+        "published",
+        "isPlaceholder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AthleticsRecord": {
+      "title": "AthleticsRecord",
+      "description": "Institute athletics record or Hall of Fame milestone entry.",
+      "type": "object",
+      "properties": {
+        "recordType": {
+          "type": "string",
+          "enum": [
+            "institute-record",
+            "individual-performance",
+            "inter-college",
+            "milestone",
+            "team-achievement"
+          ]
+        },
+        "eventName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Track", "Field", "Relay", "Combined", "Team"]
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Men", "Women", "Mixed", "Open"]
+        },
+        "athleteName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "mark": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "competition": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "year": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "isPlaceholder": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "recordType",
+        "eventName",
+        "category",
+        "gender",
+        "athleteName",
+        "mark",
+        "competition",
+        "year",
+        "notes",
+        "published",
+        "isPlaceholder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Current contingent athlete, captain, vice-captain, or coach profile.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Captain", "Vice-Captain", "Coach", "Athlete"]
+        },
+        "eventCategory": {
+          "type": "string",
+          "enum": [
+            "Sprints",
+            "Middle & Long Distance",
+            "Jumps",
+            "Throws",
+            "Relays & Combined",
+            "Coaching Staff"
+          ]
+        },
+        "eventCategories": {
+          "type": "array",
+          "description": "One or more athletics event disciplines for the team member (max 6)."
+        },
+        "primaryEvents": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "yearOrBatch": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "isPlaceholder": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "eventCategory",
+        "primaryEvents",
+        "yearOrBatch",
+        "bio",
+        "photoUrl",
+        "featured",
+        "sortOrder",
+        "published",
+        "isPlaceholder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GalleryPhoto": {
+      "title": "GalleryPhoto",
+      "description": "Curated athletics photography reference for the public gallery and lightbox.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Training Sessions",
+            "Competitions",
+            "Medal Ceremonies",
+            "Team Moments"
+          ]
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220000
+        },
+        "date": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "photographer": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "featuredOnHome": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "isPlaceholder": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "caption",
+        "category",
+        "imageUrl",
+        "date",
+        "photographer",
+        "featuredOnHome",
+        "published",
+        "isPlaceholder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteBranding": {
+      "title": "SiteBranding",
+      "description": "Public website branding configuration including custom uploaded logo and wordmark title.",
+      "type": "object",
+      "properties": {
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "brandTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["logoUrl", "brandTitle", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "SiteLanding": {
+      "title": "SiteLanding",
+      "description": "Editable landing page images, hero copy, section visibility toggles, and section ordering.",
+      "type": "object",
+      "properties": {
+        "heroImage": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "heroEyebrow": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "heroHeadingLine1": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "heroHeadingLine2": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "interIitImage": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "teamBannerImage": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "showHero": {
+          "type": "boolean"
+        },
+        "showInterIit": {
+          "type": "boolean"
+        },
+        "showAchievements": {
+          "type": "boolean"
+        },
+        "showGallery": {
+          "type": "boolean"
+        },
+        "useCustomGalleryOnly": {
+          "type": "boolean"
+        },
+        "sectionOrder": {
+          "type": "array",
+          "description": "Ordered list of built-in and custom landing section IDs (max 40)."
+        },
+        "interIitSectionOrder": {
+          "type": "array",
+          "description": "Ordered list of Inter IIT edition content section IDs (max 10)."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "heroImage",
+        "heroEyebrow",
+        "heroHeadingLine1",
+        "heroHeadingLine2",
+        "heroSubtitle",
+        "interIitImage",
+        "teamBannerImage",
+        "showHero",
+        "showInterIit",
+        "showAchievements",
+        "showGallery",
+        "useCustomGalleryOnly",
+        "sectionOrder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomLandingSection": {
+      "title": "CustomLandingSection",
+      "description": "Coordinator-authored custom section displayed on the main landing page with optional photos and CTA.",
+      "type": "object",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "layout": {
+          "type": "string",
+          "enum": ["split-image", "full-banner", "photo-strip", "text-only"]
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "images": {
+          "type": "array",
+          "description": "Section image URLs or compressed uploads (max 6)."
+        },
+        "ctaLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "ctaTarget": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eyebrow",
+        "title",
+        "body",
+        "layout",
+        "theme",
+        "images",
+        "ctaLabel",
+        "ctaTarget",
+        "sortOrder",
+        "published",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Global editable footer text, contact details, social links, and page headings across the website.",
+      "type": "object",
+      "properties": {
+        "footerDescription": { "type": "string", "maxLength": 600 },
+        "campusLocation": { "type": "string", "maxLength": 200 },
+        "trainingGround": { "type": "string", "maxLength": 200 },
+        "trainingHours": { "type": "string", "maxLength": 160 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactBlurb": { "type": "string", "maxLength": 400 },
+        "copyrightText": { "type": "string", "maxLength": 160 },
+        "socialLinks": {
+          "type": "array",
+          "description": "Social channel links with label, handle, and URL (max 12)."
+        },
+        "heroPrimaryCta": { "type": "string", "maxLength": 60 },
+        "heroSecondaryCta": { "type": "string", "maxLength": 60 },
+        "homeInterIitHeading": { "type": "string", "maxLength": 100 },
+        "homeAchievementsHeading": { "type": "string", "maxLength": 100 },
+        "homeGalleryHeading": { "type": "string", "maxLength": 100 },
+        "interIitEyebrow": { "type": "string", "maxLength": 100 },
+        "interIitTitle": { "type": "string", "maxLength": 100 },
+        "interIitSubtitle": { "type": "string", "maxLength": 500 },
+        "achievementsEyebrow": { "type": "string", "maxLength": 100 },
+        "achievementsTitle": { "type": "string", "maxLength": 100 },
+        "achievementsSubtitle": { "type": "string", "maxLength": 500 },
+        "teamEyebrow": { "type": "string", "maxLength": 100 },
+        "teamTitle": { "type": "string", "maxLength": 100 },
+        "teamIntro": { "type": "string", "maxLength": 800 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "footerDescription",
+        "campusLocation",
+        "trainingGround",
+        "trainingHours",
+        "contactEmail",
+        "contactBlurb",
+        "copyrightText",
+        "socialLinks",
+        "heroPrimaryCta",
+        "heroSecondaryCta",
+        "homeInterIitHeading",
+        "homeAchievementsHeading",
+        "homeGalleryHeading",
+        "interIitEyebrow",
+        "interIitTitle",
+        "interIitSubtitle",
+        "achievementsEyebrow",
+        "achievementsTitle",
+        "achievementsSubtitle",
+        "teamEyebrow",
+        "teamTitle",
+        "teamIntro",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AnalyticsDaily": {
+      "title": "AnalyticsDaily",
+      "description": "Privacy-friendly daily visitor, unique visitor, click, and page view counters.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "totalVisits": { "type": "integer" },
+        "uniqueVisitors": { "type": "integer" },
+        "totalClicks": { "type": "integer" },
+        "pageHome": { "type": "integer" },
+        "pageInterIit": { "type": "integer" },
+        "pageAchievements": { "type": "integer" },
+        "pageTeam": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "date",
+        "totalVisits",
+        "uniqueVisitors",
+        "totalClicks",
+        "pageHome",
+        "pageInterIit",
+        "pageAchievements",
+        "pageTeam",
+        "updatedAt"
+      ]
+    },
+    "AnalyticsClick": {
+      "title": "AnalyticsClick",
+      "description": "Aggregated click counter for a specific website button, navigation item, or link.",
+      "type": "object",
+      "properties": {
+        "targetId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Hero CTA",
+            "Navigation",
+            "Homepage Section",
+            "Social & Contact",
+            "Content & Filters"
+          ]
+        },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clicks": { "type": "integer" },
+        "lastClickedDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "targetId",
+        "label",
+        "category",
+        "destination",
+        "clicks",
+        "lastClickedDate",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized athletics coordinators with verified accounts."
+    },
+    "/news/{articleId}": {
+      "schema": { "$ref": "#/entities/NewsArticle" },
+      "description": "Editorial news articles and team announcements."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/AthleticsEvent" },
+      "description": "Intra-college, inter-college, and upcoming athletics competitions."
+    },
+    "/interIitEditions/{editionId}": {
+      "schema": { "$ref": "#/entities/InterIitEdition" },
+      "description": "Year-wise Inter IIT Sports Meet history and medal records."
+    },
+    "/records/{recordId}": {
+      "schema": { "$ref": "#/entities/AthleticsRecord" },
+      "description": "Institute athletics records and Hall of Fame entries."
+    },
+    "/teamMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "IIT Mandi Athletics contingent members, captains, and coaches."
+    },
+    "/galleryPhotos/{photoId}": {
+      "schema": { "$ref": "#/entities/GalleryPhoto" },
+      "description": "Photo gallery references for training, competitions, medals, and team moments."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteBranding" },
+      "description": "Global site settings documents (branding, landing, content)."
+    },
+    "/landingSections/{sectionId}": {
+      "schema": { "$ref": "#/entities/CustomLandingSection" },
+      "description": "Coordinator-managed custom sections added to the landing page."
+    },
+    "/analyticsDaily/{dateKey}": {
+      "schema": { "$ref": "#/entities/AnalyticsDaily" },
+      "description": "Daily site traffic, unique visitor, click, and page view aggregates."
+    },
+    "/analyticsClicks/{targetId}": {
+      "schema": { "$ref": "#/entities/AnalyticsClick" },
+      "description": "Per-button and per-link click counts across the public website."
+    }
+  }
+}

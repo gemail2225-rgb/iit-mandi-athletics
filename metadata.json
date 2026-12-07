@@ -1,0 +1,6 @@
+{
+  "name": "IIT Mandi Athletics",
+  "description": "Official public platform of the IIT Mandi Athletics Team — track and field updates, competition results, Inter IIT Sports Meet legacy, institute records, team contingent, and coordinator portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
